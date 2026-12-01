@@ -1,0 +1,8 @@
+node_modules
+dist
+.env
+.env.local
+*.local
+questions_extracted.json
+~$_*
+*.docx
