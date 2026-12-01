@@ -177,6 +177,34 @@ export function orderQuestionsByIds(questions, orderIds) {
 }
 
 /**
+ * Computes FNV-1a 32-bit hex digest for a question option.
+ */
+export function hashAnswerOption(questionId, optionKey) {
+  const input = `ntc-hntw4-${questionId}-${optionKey}`;
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < input.length; i += 1) {
+    hash ^= input.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return (hash >>> 0).toString(16).padStart(8, '0');
+}
+
+/**
+ * Resolves the correct option ('A' | 'B' | 'C') for a question.
+ */
+export function resolveCorrectOption(question) {
+  if (!question) return '';
+  if (question.ak) {
+    return (
+      ['A', 'B', 'C'].find(
+        (opt) => hashAnswerOption(question.id, opt) === question.ak
+      ) || ''
+    );
+  }
+  return question.correctAnswer || '';
+}
+
+/**
  * Computes score and builds the full JSON payload sent to Google Apps Script.
  */
 export function buildSubmissionPayload({
@@ -190,7 +218,8 @@ export function buildSubmissionPayload({
 
   const detailedAnswers = questions.map((q, index) => {
     const selectedOption = answersMap[q.id] || '';
-    const isCorrect = selectedOption === q.correctAnswer;
+    const correctOption = resolveCorrectOption(q);
+    const isCorrect = Boolean(selectedOption && selectedOption === correctOption);
     if (isCorrect) {
       correctCount += 1;
     }
@@ -201,7 +230,7 @@ export function buildSubmissionPayload({
       questionText: q.question,
       selectedOption,
       selectedOptionText: selectedOption ? q.options[selectedOption] || '' : '',
-      correctOption: q.correctAnswer,
+      correctOption,
       isCorrect,
     };
   });

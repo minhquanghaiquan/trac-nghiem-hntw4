@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { EXAM_CONFIG } from '../config';
 import { getEvaluationInfo } from '../utils/quizHelpers';
 
 export default function ResultView({
@@ -11,14 +10,24 @@ export default function ResultView({
   onRetakeKeepInfo,
   onStartFresh,
 }) {
-  const [showReview, setShowReview] = useState(false);
   const [inlineUrl, setInlineUrl] = useState(activeUrl || '');
 
   const evalInfo = getEvaluationInfo(payload.percentage);
   const { candidate } = payload;
 
   const handleDownloadBackup = () => {
-    const blob = new Blob([JSON.stringify(payload, null, 2)], {
+    // Strip answer-key fields from any student-downloaded backup JSON
+    const safeBackup = {
+      ...payload,
+      answers: payload.answers.map(
+        ({ displayOrder, questionNumber, selectedOption }) => ({
+          displayOrder,
+          questionNumber,
+          selectedOption,
+        })
+      ),
+    };
+    const blob = new Blob([JSON.stringify(safeBackup, null, 2)], {
       type: 'application/json;charset=utf-8',
     });
     const url = URL.createObjectURL(blob);
@@ -205,66 +214,6 @@ export default function ResultView({
             <span className="summary-value">{payload.submittedAtLocal}</span>
           </div>
         </div>
-      </div>
-
-      {/* Collapsible Answer Summary */}
-      <div className="card review-toggle-card">
-        <div className="review-toggle-header">
-          <div>
-            <h3 className="card-subheading">Chi tiết bài làm ({payload.answers.length} câu)</h3>
-            <p className="review-note">
-              {EXAM_CONFIG.showAnswerKeyAfterSubmit
-                ? 'Hiển thị phương án đã chọn kèm đáp án đối chiếu.'
-                : 'Hiển thị các phương án bạn đã chọn khi nộp bài.'}
-            </p>
-          </div>
-          <button
-            type="button"
-            className="btn btn-outline"
-            onClick={() => setShowReview((prev) => !prev)}
-            aria-expanded={showReview}
-          >
-            {showReview ? 'Thu gọn' : 'Xem chi tiết'}
-          </button>
-        </div>
-
-        {showReview && (
-          <div className="review-list">
-            {payload.answers.map((item) => {
-              const showKey = EXAM_CONFIG.showAnswerKeyAfterSubmit;
-              const statusClass = showKey
-                ? item.isCorrect
-                  ? 'review-correct'
-                  : 'review-wrong'
-                : '';
-
-              return (
-                <div key={item.questionNumber} className={`review-item ${statusClass}`}>
-                  <div className="review-q-title">
-                    <strong>Câu {item.displayOrder || item.questionNumber}.</strong> {item.questionText}
-                  </div>
-                  <div className="review-q-answer">
-                    <span>
-                      Đã chọn:{' '}
-                      <strong>
-                        {item.selectedOption
-                          ? `${item.selectedOption}. ${item.selectedOptionText}`
-                          : 'Chưa chọn'}
-                      </strong>
-                    </span>
-                    {showKey && (
-                      <span className="review-key-badge">
-                        {item.isCorrect
-                          ? '✓ Chính xác'
-                          : `✗ Đáp án đúng: ${item.correctOption}`}
-                      </span>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
       </div>
 
       {/* Bottom Actions */}

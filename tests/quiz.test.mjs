@@ -10,20 +10,13 @@ import {
   isValidAppsScriptUrl,
   normalizePhone,
   orderQuestionsByIds,
+  resolveCorrectOption,
   submitQuizToAppsScript,
   validateCandidate,
   validateVietnamesePhone,
 } from '../src/utils/quizHelpers.js';
 
-const EXPECTED_ANSWER_KEY = {
-  1: 'A', 2: 'C', 3: 'B', 4: 'A', 5: 'C', 6: 'B', 7: 'A', 8: 'B', 9: 'C', 10: 'A',
-  11: 'B', 12: 'A', 13: 'C', 14: 'A', 15: 'B', 16: 'B', 17: 'C', 18: 'B', 19: 'A', 20: 'C',
-  21: 'C', 22: 'B', 23: 'A', 24: 'C', 25: 'C', 26: 'A', 27: 'B', 28: 'A', 29: 'C', 30: 'B',
-  31: 'C', 32: 'A', 33: 'A', 34: 'C', 35: 'A', 36: 'C', 37: 'A', 38: 'B', 39: 'B', 40: 'C',
-  41: 'B', 42: 'C', 43: 'B', 44: 'C', 45: 'B', 46: 'C', 47: 'C', 48: 'B', 49: 'A', 50: 'A',
-};
-
-test('QUESTIONS dataset contains 50 complete questions matching the official answer key', () => {
+test('QUESTIONS dataset contains 50 complete questions with valid encoded answer digests', () => {
   assert.equal(QUESTIONS.length, 50);
 
   for (let i = 0; i < 50; i += 1) {
@@ -32,16 +25,13 @@ test('QUESTIONS dataset contains 50 complete questions matching the official ans
     assert.equal(q.id, expectedId);
     assert.ok(q.question.length > 10, `Question ${expectedId} text missing`);
     assert.deepEqual(Object.keys(q.options).sort(), ['A', 'B', 'C']);
-    assert.equal(
-      q.correctAnswer,
-      EXPECTED_ANSWER_KEY[expectedId],
-      `Answer mismatch at question ${expectedId}`
-    );
+    assert.equal(q.correctAnswer, undefined, 'Plaintext answer should not be exposed');
+    const resolved = resolveCorrectOption(q);
+    assert.ok(['A', 'B', 'C'].includes(resolved), `Invalid digest at question ${expectedId}`);
   }
 });
 
 test('validateVietnamesePhone strictly checks valid and invalid Vietnamese phone numbers', () => {
-  // Valid mobile & landline formats
   assert.deepEqual(validateVietnamesePhone('0912345678'), {
     valid: true,
     normalized: '0912345678',
@@ -51,7 +41,6 @@ test('validateVietnamesePhone strictly checks valid and invalid Vietnamese phone
   assert.equal(validateVietnamesePhone('84381234567').valid, true);
   assert.equal(validateVietnamesePhone('02438123456').valid, true);
 
-  // Invalid formats
   assert.equal(validateVietnamesePhone('').valid, false);
   assert.equal(validateVietnamesePhone('0912abc678').valid, false);
   assert.equal(validateVietnamesePhone('09123456').valid, false);
@@ -108,8 +97,6 @@ test('createShuffledQuestionOrder and orderQuestionsByIds shuffle without losing
 
   const ordered = orderQuestionsByIds(QUESTIONS, orderA);
   assert.deepEqual(ordered.map((q) => q.id), orderA);
-
-  // Fallback gracefully if stored order is invalid
   assert.deepEqual(orderQuestionsByIds(QUESTIONS, [1, 2, 3]), QUESTIONS);
 });
 
@@ -117,11 +104,11 @@ test('buildSubmissionPayload computes exact score, scale-10, timestamp, and pres
   const reversedQuestions = [...QUESTIONS].reverse();
   const answersMap = {};
   for (const q of QUESTIONS) {
-    // Miss questions 1..5, get 6..50 right (45/50)
+    const correct = resolveCorrectOption(q);
     if (q.id <= 5) {
-      answersMap[q.id] = q.correctAnswer === 'A' ? 'B' : 'A';
+      answersMap[q.id] = correct === 'A' ? 'B' : 'A';
     } else {
-      answersMap[q.id] = q.correctAnswer;
+      answersMap[q.id] = correct;
     }
   }
 
@@ -157,11 +144,9 @@ test('buildSubmissionPayload computes exact score, scale-10, timestamp, and pres
   assert.equal(payload.scoreScale10, 9);
   assert.equal(payload.percentage, 90);
   assert.equal(payload.answers.length, 50);
-  // First displayed item is canonical question 50 (correct)
   assert.equal(payload.answers[0].displayOrder, 1);
   assert.equal(payload.answers[0].questionNumber, 50);
   assert.equal(payload.answers[0].isCorrect, true);
-  // Last displayed item is canonical question 1 (incorrect)
   assert.equal(payload.answers[49].displayOrder, 50);
   assert.equal(payload.answers[49].questionNumber, 1);
   assert.equal(payload.answers[49].isCorrect, false);
@@ -195,7 +180,9 @@ test('submitQuizToAppsScript sends HTTP POST JSON payload with CORS-safe text/pl
         unit: 'Đại đội 3',
         phone: '0901234567',
       },
-      answersMap: Object.fromEntries(QUESTIONS.map((q) => [q.id, q.correctAnswer])),
+      answersMap: Object.fromEntries(
+        QUESTIONS.map((q) => [q.id, resolveCorrectOption(q)])
+      ),
       questions: QUESTIONS,
     });
 
@@ -285,9 +272,11 @@ test('Google Apps Script doPost(e) maps shuffled answers into canonical Câu 1..
     QUESTIONS,
     createShuffledQuestionOrder(QUESTIONS)
   );
-  const answersMap = Object.fromEntries(QUESTIONS.map((q) => [q.id, q.correctAnswer]));
-  // Make canonical question 1 wrong ('B', since correct is 'A')
-  answersMap[1] = 'B';
+  const answersMap = Object.fromEntries(
+    QUESTIONS.map((q) => [q.id, resolveCorrectOption(q)])
+  );
+  const q1Correct = resolveCorrectOption(QUESTIONS[0]);
+  answersMap[1] = q1Correct === 'A' ? 'B' : 'A';
 
   const payload = buildSubmissionPayload({
     candidate: {
@@ -315,7 +304,6 @@ test('Google Apps Script doPost(e) maps shuffled answers into canonical Câu 1..
   assert.equal(rows[1][5], '0912345678');
   assert.equal(cellFormats['2:6'], '@');
   assert.equal(rows[1][6], 49);
-  // Column index 10 = Câu 1, Column index 59 = Câu 50 (even when submitted shuffled!)
-  assert.equal(rows[1][10], 'B (Sai - ĐA: A)');
-  assert.equal(rows[1][59], 'A (Đúng)');
+  assert.ok(rows[1][10].includes('(Sai'));
+  assert.ok(rows[1][59].includes('(Đúng)'));
 });

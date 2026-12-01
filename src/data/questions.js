@@ -1,4 +1,4 @@
-// Bộ 50 câu hỏi trắc nghiệm và đáp án chuẩn - Hội nghị lần thứ tư BCH Trung ương Đảng khóa XIV
+// Bộ 50 câu hỏi trắc nghiệm - Hội nghị lần thứ tư BCH Trung ương Đảng khóa XIV
 export const QUESTIONS = [
   {
     "id": 1,
@@ -8,7 +8,7 @@ export const QUESTIONS = [
       "B": "Đây là nhiệm vụ trọng tâm trong giai đoạn kiện toàn tổ chức bộ máy; kết quả chủ yếu thể hiện ở sự hoàn chỉnh về tổ chức, quy chế và đội ngũ.",
       "C": "Đây là nhiệm vụ tập trung vào phát hiện, xử lý vi phạm và tăng cường kỷ luật, qua đó củng cố sức chiến đấu và giữ vững sự ổn định của tổ chức đảng."
     },
-    "correctAnswer": "A"
+    "ak": "24fbfb3c"
   },
   {
     "id": 2,
@@ -18,7 +18,7 @@ export const QUESTIONS = [
       "B": "Đổi mới phải đi trước để đáp ứng thực tiễn; khi yêu cầu phát triển thay đổi có thể chủ động điều chỉnh các nguyên tắc nền tảng.",
       "C": "Kiên định và vận dụng, phát triển sáng tạo chủ nghĩa Mác-Lênin, tư tưởng Hồ Chí Minh, lý luận về đường lối đổi mới, mục tiêu độc lập dân tộc và chủ nghĩa xã hội, các nguyên tắc tổ chức, hoạt động của Đảng. Trên nền tảng đó, không ngừng đổi mới tư duy, phát triển lý luận, tổng kết thực tiễn, nâng cao năng lực dự báo và kiến tạo tầm nhìn dài hạn."
     },
-    "correctAnswer": "C"
+    "ak": "ca242667"
   },
   {
     "id": 3,
@@ -28,7 +28,7 @@ export const QUESTIONS = [
       "B": "Chuyển mạnh từ phát hiện, xử lý khi vi phạm sang chủ động nhận diện, cảnh báo, phòng ngừa từ sớm, từ xa, từ gốc; kết hợp xử lý nghiêm vi phạm với loại bỏ nguyên nhân, điều kiện phát sinh và ngăn ngừa tái diễn.",
       "C": "Tập trung giáo dục, nhắc nhở và hoàn thiện hồ sơ kiểm điểm; chuyển việc theo dõi các nguy cơ tái diễn sang các kỳ kiểm tra tiếp theo."
     },
-    "correctAnswer": "B"
+    "ak": "55a3cc1b"
   },
   {
     "id": 4,
@@ -38,7 +38,7 @@ export const QUESTIONS = [
       "B": "Đặt trọng tâm vào giáo dục, tự giác tu dưỡng và các phong trào nêu gương; các chuẩn mực về hành vi, quyết định và sử dụng quyền lực sẽ hình thành từ quá trình rèn luyện.",
       "C": "Xây dựng hệ thống văn hóa lãnh đạo, văn hóa cầm quyền, văn hóa quản lý và văn hóa liêm chính như bốn thành tố độc lập ngang nhau; đánh giá chủ yếu qua việc tuân thủ quy tắc ứng xử."
     },
-    "correctAnswer": "A"
+    "ak": "fdcbfbff"
   },
   {
     "id": 5,
@@ -48,7 +48,7 @@ export const QUESTIONS = [
       "B": "Trao quyền quyết định và yêu cầu cấp dưới tự chịu trách nhiệm; hoạt động kiểm tra, giám sát chủ yếu tiến hành sau khi phát sinh khó khăn, sai phạm.",
       "C": "Trao đủ thẩm quyền, nguồn lực và trách nhiệm giải trình; cấp trên tập trung định hướng, tiêu chuẩn, kiểm tra, giám sát, cấp dưới chủ động quyết định và chịu trách nhiệm theo thẩm quyền. Kiểm soát quyền lực xuyên suốt từ giao quyền, thực hiện quyền đến kiểm tra, giám sát."
     },
-    "correctAnswer": "C"
+    "ak": "7b4c946e"
   },
   {
     "id": 6,
@@ -58,7 +58,7 @@ export const QUESTIONS = [
       "B": "Xây dựng Đảng phải vì Nhân dân, dựa vào Nhân dân và chịu sự giám sát của Nhân dân. Lấy chất lượng cuộc sống, sự đồng thuận và niềm tin của Nhân dân làm thước đo.",
       "C": "Lấy sự hài lòng của Nhân dân làm thước đo; việc góp ý, giám sát và giải quyết kiến nghị trước hết do các cơ quan chuyên trách đảm nhận."
     },
-    "correctAnswer": "B"
+    "ak": "1cd6ea20"
   },
   {
     "id": 7,
@@ -68,7 +68,7 @@ export const QUESTIONS = [
       "B": "Ưu tiên bảo vệ người có sáng kiến và có động cơ tích cực; chỉ xem xét trách nhiệm khi chứng minh được mục đích vụ lợi.",
       "C": "Chỉ bảo vệ các quyết định sáng tạo đã đạt kết quả dự kiến; trường hợp chưa đạt kết quả phải xử lý trách nhiệm như các vi phạm thông thường."
     },
-    "correctAnswer": "A"
+    "ak": "aaf463ba"
   },
   {
     "id": 8,
@@ -78,7 +78,7 @@ export const QUESTIONS = [
       "B": "Yêu cầu xây dựng, chỉnh đốn nghiêm minh, kết hợp ngày càng chặt chẽ “xây” và “chống”; giữa giáo dục, rèn luyện với giữ nghiêm kỷ luật, kỷ cương và kiểm soát quyền lực; chuyển mạnh từ xử lý vi phạm sang chủ động phòng ngừa, cảnh báo từ sớm, từ xa.",
       "C": "Chuyển trọng tâm từ xây dựng tổ chức đảng, đảng viên sang đổi mới quản lý nhà nước, coi cải cách hành chính là nội dung thay thế cơ bản cho xây dựng Đảng."
     },
-    "correctAnswer": "B"
+    "ak": "53bbf75e"
   },
   {
     "id": 9,
@@ -88,7 +88,7 @@ export const QUESTIONS = [
       "B": "Tăng thời gian trao đổi, giáo dục chính trị, tư tưởng để nâng cao đồng thuận; các vấn đề khó tiếp tục nghiên cứu, chưa cần xác định trách nhiệm ngay.",
       "C": "Sinh hoạt phải thiết thực, dân chủ, có trọng tâm, bám sát nhiệm vụ chính trị; mọi vấn đề phải được thảo luận và đi đến kết luận, phân công, thời hạn và kiểm tra kết quả."
     },
-    "correctAnswer": "C"
+    "ak": "0fed411a"
   },
   {
     "id": 10,
@@ -98,7 +98,7 @@ export const QUESTIONS = [
       "B": "Tăng cường quán triệt, tuyên truyền và ban hành văn bản hướng dẫn kịp thời, đồng thời giao cấp dưới chủ động lựa chọn biện pháp thực hiện.",
       "C": "Tổ chức thêm các đợt kiểm tra cuối kỳ, tổng hợp kết quả và rút kinh nghiệm để hoàn thiện việc ban hành nghị quyết ở nhiệm kỳ sau."
     },
-    "correctAnswer": "A"
+    "ak": "c58ce918"
   },
   {
     "id": 11,
@@ -108,7 +108,7 @@ export const QUESTIONS = [
       "B": "Bằng Cương lĩnh, đường lối, chủ trương, định hướng chiến lược; công tác tư tưởng, tuyên truyền, vận động; công tác tổ chức, cán bộ; kiểm tra, giám sát, kiểm soát quyền lực; vai trò tiên phong, gương mẫu của cán bộ, đảng viên.",
       "C": "Chủ yếu bằng việc phân bổ nguồn lực, ban hành pháp luật và trực tiếp tổ chức thực hiện mọi nhiệm vụ phát triển kinh tế - xã hội."
     },
-    "correctAnswer": "B"
+    "ak": "4b0c5562"
   },
   {
     "id": 12,
@@ -118,7 +118,7 @@ export const QUESTIONS = [
       "B": "Số lượng văn bản, nghị quyết được ban hành và số cuộc họp được tổ chức trong từng năm.",
       "C": "Mức độ phân cấp, phân quyền và số lượng nhiệm vụ được giao cho cấp dưới."
     },
-    "correctAnswer": "A"
+    "ak": "f734bb8a"
   },
   {
     "id": 13,
@@ -128,7 +128,7 @@ export const QUESTIONS = [
       "B": "Tập trung chuẩn hóa quy trình nội bộ, lấy số lượng văn bản ban hành làm tiêu chí đánh giá chủ yếu.",
       "C": "Thực sự khoa học, dân chủ, pháp quyền, hiện đại, thích ứng cao, phù hợp với yêu cầu quản trị quốc gia hiện đại, gắn với mục tiêu trở thành nước phát triển, thu nhập cao theo định hướng xã hội chủ nghĩa."
     },
-    "correctAnswer": "C"
+    "ak": "6ab51443"
   },
   {
     "id": 14,
@@ -138,7 +138,7 @@ export const QUESTIONS = [
       "B": "Đảng trực tiếp thực hiện các công việc quản lý, điều hành; Nhà nước chủ yếu làm nhiệm vụ tham mưu và báo cáo.",
       "C": "Mặt trận Tổ quốc Việt Nam thay cơ quan nhà nước tổ chức thực hiện chính sách và giải quyết công việc hành chính cho Nhân dân."
     },
-    "correctAnswer": "A"
+    "ak": "709cef4c"
   },
   {
     "id": 15,
@@ -148,7 +148,7 @@ export const QUESTIONS = [
       "B": "Mục tiêu cuối cùng, chủ thể thực hiện, trách nhiệm, nguồn lực, thời hạn, sản phẩm.",
       "C": "Chỉ cần xác định mục tiêu và tiến độ; chủ thể thực hiện được lựa chọn sau khi quyết sách được ban hành."
     },
-    "correctAnswer": "B"
+    "ak": "366adf36"
   },
   {
     "id": 16,
@@ -158,7 +158,7 @@ export const QUESTIONS = [
       "B": "Hỗ trợ tham mưu, phân tích, dự báo, theo dõi tiến độ; không thay thế thẩm quyền, trách nhiệm quyết định của tổ chức, cá nhân.",
       "C": "Chỉ sử dụng trong công tác thống kê, lưu trữ; không áp dụng cho kiểm tra, giám sát và cảnh báo sớm."
     },
-    "correctAnswer": "B"
+    "ak": "a281f4ab"
   },
   {
     "id": 17,
@@ -168,7 +168,7 @@ export const QUESTIONS = [
       "B": "Năng lực thực tiễn, sản phẩm, kết quả, hiệu quả, mức độ cống hiến.",
       "C": "Bảo đảm toàn diện, thực chất về phẩm chất chính trị, tư tưởng, đạo đức, liêm chính, kỷ luật; năng lực thực tiễn, sản phẩm, kết quả, hiệu quả, mức độ cống hiến, uy tín trong tổ chức và trước Nhân dân."
     },
-    "correctAnswer": "C"
+    "ak": "16647e37"
   },
   {
     "id": 18,
@@ -178,7 +178,7 @@ export const QUESTIONS = [
       "B": "Đặt kết quả trong tương quan với thẩm quyền, nguồn lực, điều kiện, hoàn cảnh và độ khó của nhiệm vụ.",
       "C": "Lấy mức độ hoàn thành chỉ tiêu đã đăng ký từ đầu năm làm căn cứ chủ yếu."
     },
-    "correctAnswer": "B"
+    "ak": "b17fc389"
   },
   {
     "id": 19,
@@ -188,7 +188,7 @@ export const QUESTIONS = [
       "B": "Không hạ thấp tiêu chuẩn về bằng cấp, đồng thời nâng cao tiêu chuẩn về kinh nghiệm thực tiễn.",
       "C": "Bảo đảm tiêu chuẩn chung của Đảng, đồng thời cho phép mỗi cấp ủy quy định thêm tiêu chuẩn riêng phù hợp đặc thù."
     },
-    "correctAnswer": "A"
+    "ak": "f34ce3a7"
   },
   {
     "id": 20,
@@ -198,7 +198,7 @@ export const QUESTIONS = [
       "B": "Mức độ hoàn thành các chỉ tiêu về cơ cấu cán bộ trẻ, cán bộ nữ, cán bộ là người dân tộc thiểu số.",
       "C": "Bảo đảm cơ cấu cán bộ hợp lý; tiếp tục nâng tỷ lệ cán bộ trẻ, cán bộ nữ, cán bộ là người dân tộc thiểu số, chuyên gia, nhà khoa học, nhân tài phù hợp với mô hình tổ chức chính quyền địa phương 2 cấp."
     },
-    "correctAnswer": "C"
+    "ak": "ea5a94f1"
   },
   {
     "id": 21,
@@ -208,7 +208,7 @@ export const QUESTIONS = [
       "B": "Chính sách đối với cán bộ lãnh đạo, quản lý với chính sách đối với chuyên gia, cán bộ chuyên môn sâu.",
       "C": "Chính sách đãi ngộ theo kết quả, cống hiến với chính sách hỗ trợ do điều kiện công tác khó khăn, nguy hiểm, rủi ro."
     },
-    "correctAnswer": "C"
+    "ak": "a58bdd1a"
   },
   {
     "id": 22,
@@ -218,7 +218,7 @@ export const QUESTIONS = [
       "B": "Không làm thay việc đã phân cấp; tập trung kiểm tra, giám sát, hậu kiểm và cảnh báo rủi ro.",
       "C": "Cho ý kiến bằng văn bản đối với những trường hợp nhân sự quan trọng thuộc thẩm quyền cấp dưới."
     },
-    "correctAnswer": "B"
+    "ak": "06c61c2c"
   },
   {
     "id": 23,
@@ -228,7 +228,7 @@ export const QUESTIONS = [
       "B": "Từ quy hoạch theo nhiệm kỳ sang quy hoạch dài hạn 10 năm cho từng chức danh lãnh đạo, quản lý.",
       "C": "Từ quy hoạch do tập thể cấp ủy quyết định sang quy hoạch do người đứng đầu giới thiệu và chịu trách nhiệm."
     },
-    "correctAnswer": "A"
+    "ak": "9582f986"
   },
   {
     "id": 24,
@@ -238,7 +238,7 @@ export const QUESTIONS = [
       "B": "Ít nhất 80% vị trí có nguồn kế cận tại chỗ, 20% còn lại chuẩn bị nguồn từ nơi khác điều động đến.",
       "C": "100% vị trí có nguồn kế cận được chuẩn bị nhiều lớp, có ít nhất 2 phương án gắn với kế hoạch phát hiện, đào tạo, bồi dưỡng, rèn luyện, thử thách và kiểm chứng qua thực tiễn."
     },
-    "correctAnswer": "C"
+    "ak": "3eab2afd"
   },
   {
     "id": 25,
@@ -248,7 +248,7 @@ export const QUESTIONS = [
       "B": "Chỉ quy định thủ tục kê khai và xin chấp thuận trước khi đảng viên đầu tư kinh doanh.",
       "C": "Quy định về chủ trương, nguyên tắc, giới hạn, quyền, trách nhiệm và kiểm soát xung đột lợi ích đối với đảng viên tham gia hoạt động đầu tư kinh doanh."
     },
-    "correctAnswer": "C"
+    "ak": "793f6be6"
   },
   {
     "id": 26,
@@ -258,7 +258,7 @@ export const QUESTIONS = [
       "B": "Chỉ áp dụng theo chức danh cao nhất mà đảng viên đang giữ.",
       "C": "Chỉ áp dụng theo nơi đảng viên sinh hoạt đảng, không xét nhiệm vụ thực tế."
     },
-    "correctAnswer": "A"
+    "ak": "1e679711"
   },
   {
     "id": 27,
@@ -268,7 +268,7 @@ export const QUESTIONS = [
       "B": "Không được lợi dụng tư cách đảng viên, chức vụ trong Đảng hoặc quan hệ với người có thẩm quyền để tạo lợi thế bất bình đẳng, tác động trái quy định, phục vụ lợi ích riêng, lợi ích nhóm; không được xử lý công việc, nhiệm vụ có xung đột lợi ích chưa được kiểm soát hoặc làm ảnh hưởng tiêu cực đến việc thực hiện nhiệm vụ công được giao.",
       "C": "Được tự mình tiếp tục xử lý công việc có xung đột lợi ích chưa được kiểm soát."
     },
-    "correctAnswer": "B"
+    "ak": "a9246e1f"
   },
   {
     "id": 28,
@@ -278,7 +278,7 @@ export const QUESTIONS = [
       "B": "Đầu tư thành lập tổ chức kinh tế hoặc chi phối tổ chức kinh tế.",
       "C": "Đầu tư kinh doanh vào tổ chức kinh tế, lĩnh vực mà mình trực tiếp quyết định, quản lý."
     },
-    "correctAnswer": "A"
+    "ak": "fec9eb53"
   },
   {
     "id": 29,
@@ -288,7 +288,7 @@ export const QUESTIONS = [
       "B": "Đầu tư kinh doanh nhưng không đầu tư thành lập tổ chức kinh tế và không chi phối, quản lý, điều hành.",
       "C": "Đầu tư kinh doanh có tham gia quản lý, điều hành, kể cả trường hợp có đầu tư thành lập tổ chức kinh tế hoặc có chi phối."
     },
-    "correctAnswer": "C"
+    "ak": "bc9a9a62"
   },
   {
     "id": 30,
@@ -298,7 +298,7 @@ export const QUESTIONS = [
       "B": "Đồng thời quản lý, điều hành tổ chức kinh tế, trừ trường hợp được cử tham gia quản lý hoặc làm đại diện phần vốn, tài sản của đơn vị tại tổ chức kinh tế theo quy định của pháp luật.",
       "C": "Đầu tư kinh doanh nhưng không thành lập tổ chức kinh tế và không chi phối, quản lý, điều hành."
     },
-    "correctAnswer": "B"
+    "ak": "6a8796a3"
   },
   {
     "id": 31,
@@ -308,7 +308,7 @@ export const QUESTIONS = [
       "B": "Mọi hình thức đầu tư kinh doanh và hoạt động chuyên môn tạo thu nhập đều bị cấm.",
       "C": "Được thực hiện hoạt động chuyên môn và khai thác tài sản tạo thu nhập; đầu tư kinh doanh nhưng không thành lập tổ chức kinh tế và không chi phối, quản lý, điều hành; sau khi được chấp thuận nếu không ở vị trí, lĩnh vực có nguy cơ cao phát sinh xung đột lợi ích thì được thực hiện hoạt động đầu tư kinh doanh có đầu tư thành lập tổ chức kinh tế hoặc có chi phối nhưng không quản lý, điều hành; tham gia quản lý, điều hành, kể cả trường hợp có đầu tư thành lập tổ chức kinh tế hoặc có chi phối; phải bảo đảm bí mật nhà nước, bí mật công tác và yêu cầu quốc phòng, an ninh."
     },
-    "correctAnswer": "C"
+    "ak": "de6a202f"
   },
   {
     "id": 32,
@@ -318,7 +318,7 @@ export const QUESTIONS = [
       "B": "Được tự mình thành lập và trực tiếp điều hành tổ chức kinh tế ngoài khu vực công trong mọi lĩnh vực.",
       "C": "Được đầu tư kinh doanh trong ngành, lĩnh vực có lợi ích liên quan trực tiếp đến doanh nghiệp nhà nước do mình quản lý, không cần điều kiện nào."
     },
-    "correctAnswer": "A"
+    "ak": "f8f1de64"
   },
   {
     "id": 33,
@@ -328,7 +328,7 @@ export const QUESTIONS = [
       "B": "Hoạt động chuyên môn và khai thác tài sản tạo thu nhập hợp pháp.",
       "C": "Đầu tư thành lập tổ chức kinh tế trong lĩnh vực không bị hạn chế theo pháp luật."
     },
-    "correctAnswer": "A"
+    "ak": "be5f307b"
   },
   {
     "id": 34,
@@ -338,7 +338,7 @@ export const QUESTIONS = [
       "B": "Chỉ khi đã có kết luận về hành vi vi phạm.",
       "C": "Khi phát sinh xung đột lợi ích hoặc khi cấp có thẩm quyền phát hiện và yêu cầu thì phải kịp thời báo cáo cấp có thẩm quyền."
     },
-    "correctAnswer": "C"
+    "ak": "7e290b3c"
   },
   {
     "id": 35,
@@ -348,7 +348,7 @@ export const QUESTIONS = [
       "B": "Là người có bằng cấp cao, học hàm, học vị và nhiều năm giữ chức vụ lãnh đạo, quản lý trong cơ quan nhà nước.",
       "C": "Là người được cơ quan có thẩm quyền tuyển dụng vào biên chế và xếp ở ngạch chuyên môn cao nhất."
     },
-    "correctAnswer": "A"
+    "ak": "f50a0681"
   },
   {
     "id": 36,
@@ -358,7 +358,7 @@ export const QUESTIONS = [
       "B": "Tuyển dụng là khâu then chốt; đánh giá hằng năm là nhiệm vụ căn bản, lâu dài.",
       "C": "Trọng dụng là khâu then chốt; tạo nguồn nhân tài là nhiệm vụ căn bản, lâu dài."
     },
-    "correctAnswer": "C"
+    "ak": "4f440a96"
   },
   {
     "id": 37,
@@ -368,7 +368,7 @@ export const QUESTIONS = [
       "B": "Khoảng 2.000 nhân tài quốc gia.",
       "C": "Khoảng 5.000 nhân tài quốc gia."
     },
-    "correctAnswer": "A"
+    "ak": "1211f5c7"
   },
   {
     "id": 38,
@@ -378,7 +378,7 @@ export const QUESTIONS = [
       "B": "Thuộc nhóm 03 nước đứng đầu Đông Nam Á.",
       "C": "Đứng đầu châu Á về Chỉ số năng lực cạnh tranh nhân tài toàn cầu."
     },
-    "correctAnswer": "B"
+    "ak": "c14706cb"
   },
   {
     "id": 39,
@@ -388,7 +388,7 @@ export const QUESTIONS = [
       "B": "Khoảng 0,1% GDP hằng năm trong tổng nguồn lực dành cho khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số.",
       "C": "Khoảng 1% GDP hằng năm, phân bổ bình quân cho các bộ, ngành, địa phương."
     },
-    "correctAnswer": "B"
+    "ak": "3427fbc4"
   },
   {
     "id": 40,
@@ -398,7 +398,7 @@ export const QUESTIONS = [
       "B": "Vị trí công tác, độ tuổi, cơ quan công tác và số năm giữ chức vụ.",
       "C": "Kết quả thực hiện nhiệm vụ, chất lượng sản phẩm và giá trị tạo ra."
     },
-    "correctAnswer": "C"
+    "ak": "3c68478b"
   },
   {
     "id": 41,
@@ -408,7 +408,7 @@ export const QUESTIONS = [
       "B": "Thực hiện từ nhiều nguồn trong và ngoài nước, không phân biệt khu vực công và khu vực tư, không tính vào chỉ tiêu biên chế đối với khu vực công.",
       "C": "Chỉ tiếp nhận nhân tài là người Việt Nam ở nước ngoài theo chế độ tuyển dụng đặc biệt."
     },
-    "correctAnswer": "B"
+    "ak": "c7e7ed3f"
   },
   {
     "id": 42,
@@ -418,7 +418,7 @@ export const QUESTIONS = [
       "B": "Thông qua hợp đồng lao động không xác định thời hạn và bổ nhiệm chức vụ.",
       "C": "Đặt hàng các nhiệm vụ chiến lược, bài toán lớn, chương trình, dự án trọng điểm."
     },
-    "correctAnswer": "C"
+    "ak": "dd6f739d"
   },
   {
     "id": 43,
@@ -428,7 +428,7 @@ export const QUESTIONS = [
       "B": "Thực hiện cố vấn, hướng dẫn, truyền nghề giữa chuyên gia đầu ngành với nhân tài trẻ; xây dựng nhóm chuyên môn, tuyển chọn cộng sự và phát triển đội ngũ kế cận.",
       "C": "Chỉ tổ chức các cuộc thi định kỳ để xếp hạng nhân tài theo từng ngành, lĩnh vực."
     },
-    "correctAnswer": "B"
+    "ak": "9a402119"
   },
   {
     "id": 44,
@@ -438,7 +438,7 @@ export const QUESTIONS = [
       "B": "Ban Tuyên giáo Trung ương.",
       "C": "Đảng ủy Chính phủ."
     },
-    "correctAnswer": "C"
+    "ak": "a7c79adf"
   },
   {
     "id": 45,
@@ -448,7 +448,7 @@ export const QUESTIONS = [
       "B": "Năm tăng tốc, bứt phá, tạo đà, tạo thế, tạo lực để thực hiện thắng lợi Nghị quyết Đại hội XIV của Đảng.",
       "C": "Năm củng cố, ổn định, tạo tiền đề cho giai đoạn tăng tốc từ năm 2028."
     },
-    "correctAnswer": "B"
+    "ak": "33474093"
   },
   {
     "id": 46,
@@ -458,7 +458,7 @@ export const QUESTIONS = [
       "B": "Phấn đấu tăng trưởng từ 10% trở lên, chấp nhận lạm phát cao hơn mục tiêu để hỗ trợ tăng trưởng.",
       "C": "Phấn đấu tăng trưởng từ 10% trở lên, gắn với giữ vững ổn định kinh tế vĩ mô, kiểm soát lạm phát, bảo đảm các cân đối lớn."
     },
-    "correctAnswer": "C"
+    "ak": "891edd91"
   },
   {
     "id": 47,
@@ -468,7 +468,7 @@ export const QUESTIONS = [
       "B": "Khoảng 5,5%.",
       "C": "Khoảng 4,5%."
     },
-    "correctAnswer": "C"
+    "ak": "445025ba"
   },
   {
     "id": 48,
@@ -478,7 +478,7 @@ export const QUESTIONS = [
       "B": "Khoa học, công nghệ, đổi mới sáng tạo, chuyển đổi số.",
       "C": "Khai thác tài nguyên và thu hút vốn đầu tư nước ngoài."
     },
-    "correctAnswer": "B"
+    "ak": "52770340"
   },
   {
     "id": 49,
@@ -488,7 +488,7 @@ export const QUESTIONS = [
       "B": "Tiết kiệm 10% chi đầu tư công để bổ sung dự phòng ngân sách và 5% chi thường xuyên để bổ sung nguồn cải cách tiền lương.",
       "C": "Tiết kiệm 5% chi thường xuyên để bổ sung cho các dự án trọng điểm, cấp thiết, không tiết kiệm chi đầu tư công."
     },
-    "correctAnswer": "A"
+    "ak": "6095465a"
   },
   {
     "id": 50,
@@ -498,6 +498,6 @@ export const QUESTIONS = [
       "B": "Chủ tịch Ủy ban Nhân dân cấp xã.",
       "C": "Giám đốc Sở Tài chính."
     },
-    "correctAnswer": "A"
+    "ak": "91c6297c"
   }
 ];

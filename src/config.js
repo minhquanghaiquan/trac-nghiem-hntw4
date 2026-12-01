@@ -19,12 +19,6 @@ export const EXAM_CONFIG = {
    */
   appsScriptUrl:
     (typeof import.meta !== 'undefined' && import.meta.env?.VITE_APPS_SCRIPT_URL) || '',
-
-  /**
-   * Đặt thành true nếu muốn hiển thị đáp án đúng/sai chi tiết cho thí sinh ngay sau khi nộp bài.
-   * Mặc định false theo ghi chú bộ đề: "(Dùng cho người chấm, không phát kèm phiếu làm bài)".
-   */
-  showAnswerKeyAfterSubmit: false,
 };
 
 export const CANDIDATE_FIELDS = [

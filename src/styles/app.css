@@ -1459,8 +1459,7 @@ body {
 }
 
 /* Summary & Review Cards */
-.summary-card,
-.review-toggle-card {
+.summary-card {
   padding: 20px 24px;
 }
 
@@ -1493,73 +1492,6 @@ body {
   font-size: 14px;
   font-weight: 600;
   color: var(--text-main);
-}
-
-.review-toggle-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.review-note {
-  margin: 3px 0 0;
-  font-size: 13px;
-  color: var(--text-secondary);
-}
-
-.review-list {
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border-card);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.review-item {
-  padding: 12px 14px;
-  border-radius: 8px;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-card);
-  font-size: 13.5px;
-}
-
-.review-item.review-correct {
-  background: #f0fdf4;
-  border-color: #bbf7d0;
-}
-
-.review-item.review-wrong {
-  background: #fef2f2;
-  border-color: #fecaca;
-}
-
-.review-q-title {
-  margin-bottom: 6px;
-  color: var(--text-main);
-}
-
-.review-q-answer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  color: var(--text-secondary);
-}
-
-.review-key-badge {
-  font-weight: 700;
-}
-
-.review-correct .review-key-badge {
-  color: var(--success);
-}
-
-.review-wrong .review-key-badge {
-  color: var(--danger);
 }
 
 .result-actions-bar {
