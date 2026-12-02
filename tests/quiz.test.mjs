@@ -242,7 +242,13 @@ test('Google Apps Script doPost(e) maps shuffled answers into canonical Câu 1..
       }),
     },
     SpreadsheetApp: {
+      openById: () => ({
+        getName: () => 'Mock Sheet',
+        getSheetByName: () => mockSheet,
+        insertSheet: () => mockSheet,
+      }),
       getActiveSpreadsheet: () => ({
+        getName: () => 'Mock Sheet',
         getSheetByName: () => mockSheet,
         insertSheet: () => mockSheet,
       }),

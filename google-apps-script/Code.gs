@@ -10,7 +10,7 @@ const SHEET_NAME = 'KetQuaThi';
 const TOTAL_QUESTIONS = 50;
 // Nếu gặp lỗi không truy cập được ActiveSpreadsheet, dán ID Google Sheet vào đây
 // (ID là đoạn chuỗi nằm giữa /d/ và /edit trên thanh địa chỉ của Google Sheet).
-const SPREADSHEET_ID = '';
+const SPREADSHEET_ID = '1ggmFKkSPGAwWP0lT253laEhxmE-HHbf1UanjdwPxDmo';
 
 /**
  * Lấy Google Spreadsheet đích (ưu tiên SPREADSHEET_ID nếu đã điền, ngược lại dùng file đang gắn script).
