@@ -8,17 +8,47 @@
 
 const SHEET_NAME = 'KetQuaThi';
 const TOTAL_QUESTIONS = 50;
+// Nếu gặp lỗi không truy cập được ActiveSpreadsheet, dán ID Google Sheet vào đây
+// (ID là đoạn chuỗi nằm giữa /d/ và /edit trên thanh địa chỉ của Google Sheet).
+const SPREADSHEET_ID = '';
 
 /**
- * Kiểm tra trạng thái Web App khi truy cập bằng trình duyệt (HTTP GET).
+ * Lấy Google Spreadsheet đích (ưu tiên SPREADSHEET_ID nếu đã điền, ngược lại dùng file đang gắn script).
+ */
+function getTargetSpreadsheet_() {
+  const ss = SPREADSHEET_ID
+    ? SpreadsheetApp.openById(SPREADSHEET_ID.trim())
+    : SpreadsheetApp.getActiveSpreadsheet();
+
+  if (!ss) {
+    throw new Error(
+      'Không tìm thấy file Google Sheets liên kết. Hãy điền SPREADSHEET_ID trong Code.gs hoặc mở Apps Script từ Tiện ích mở rộng -> Apps Script trong Google Sheets.'
+    );
+  }
+  return ss;
+}
+
+/**
+ * Kiểm tra trạng thái Web App & quyền truy cập Google Sheets khi mở bằng trình duyệt (HTTP GET).
  */
 function doGet() {
-  return createJsonResponse_({
-    status: 'ok',
-    message: 'Google Apps Script Quiz Webhook đang hoạt động bình thường.',
-    sheetName: SHEET_NAME,
-    timestamp: Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm:ss'),
-  });
+  try {
+    const ss = getTargetSpreadsheet_();
+    return createJsonResponse_({
+      status: 'ok',
+      message: 'Google Apps Script Quiz Webhook đang hoạt động bình thường.',
+      spreadsheetName: ss.getName(),
+      sheetName: SHEET_NAME,
+      timestamp: Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm:ss'),
+    });
+  } catch (err) {
+    return createJsonResponse_({
+      status: 'error',
+      message:
+        'Web App đã chạy nhưng chưa có quyền truy cập Google Sheets: ' +
+        (err && err.message ? err.message : String(err)),
+    });
+  }
 }
 
 /**
@@ -48,7 +78,7 @@ function doPost(e) {
     const candidate = payload.candidate || {};
     const answers = Array.isArray(payload.answers) ? payload.answers : [];
 
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const ss = getTargetSpreadsheet_();
     const sheet = ensureSheetWithHeaders_(ss);
 
     const submittedAtText =
